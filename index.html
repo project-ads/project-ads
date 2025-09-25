@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        body{
+            font-family: arial,sanserif;
+            text-align: center;
+            background: #f2f2f2;
+            margin: 0;
+            padding: 50px;
+        }
+        .game-container{
+            background: white;
+            width: 300px;
+            margin: auto;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 4px 10px;
+        }
+        input{
+            padding: 10px;
+            width: 80px;
+            margin: 10px 0;
+        }
+        button{
+            padding: 10px 20px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+        #message{
+            margin-top: 15px;
+            font-size: 18px;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+    <div class="game-container">
+        <h1>guess the number</h1>
+        <p>Enter a number between 1 and 100</p>
+        <input type="number" id="guessInput">
+        <button onclick="checkGuess()">guess</button>
+    </div>
+
+    <script>
+        let secretNumber=Math.floor(math.random()*100)+1;
+        function checkGuess(){
+            let guess= number(document.getElementById("guessInput").value);
+
+            let message= document.getElementById("message");
+
+            if(guess){
+                message.textContent="please enter a number!";
+            }else if(guess === secretNumber){
+                message.textContent="correct! you guessed the number!";
+            }else if (guess > secretNumber){
+                message.textContent="too low! try again.";
+            }
+        }
+    </script>
+</body>
+</html>
